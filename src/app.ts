@@ -1,5 +1,5 @@
-// Základní údaje o aplikaci podle schválené analýzy (SPEC.md).
+// Základní údaje o aplikaci. Claude je přepíše podle schválené analýzy.
 export const APP = {
-  name: "Fakturka",
-  tagline: "Jednoduchá fakturace v telefonu: klienti, faktury s položkami a součty s DPH.",
+  name: "Zatím bez názvu",
+  tagline: "Tuhle aplikaci za chvíli vymyslí a postaví třída.",
 };
