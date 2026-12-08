@@ -66,6 +66,44 @@ h1 { font: 700 clamp(2rem, 9vw, 2.8rem)/1.1 "Space Grotesk", "Segoe UI", sans-se
 .detail-title { font: 700 1.8rem/1.15 "Space Grotesk", "Segoe UI", sans-serif; margin: 8px 0 6px; outline: none; }
 h3 { font-size: 1rem; margin: 0 0 12px; }
 
+/* Přepínač Seznam / Plánek */
+.home-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 12px; }
+.home-head .section-title { margin: 0; }
+.toggle { display: inline-flex; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 3px; }
+.seg { background: transparent; color: var(--muted); min-height: 38px; padding: 0 14px; border-radius: 9px; }
+.seg.active { background: var(--accent); color: var(--accent-ink); }
+
+/* Plánek budovy */
+.building {
+  background: var(--surface);
+  border: 2px solid var(--line);
+  border-radius: 18px 18px 8px 8px;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  margin-bottom: 8px;
+}
+.floor { display: grid; grid-template-columns: 76px 1fr; align-items: stretch; border-top: 2px solid var(--line); }
+.floor:first-child { border-top: 0; }
+.floor-label {
+  display: flex; align-items: center; justify-content: center; text-align: center;
+  padding: 8px 6px; font-size: .78rem; font-weight: 700; color: var(--muted);
+  background: var(--bg); border-right: 2px solid var(--line);
+}
+.floor-rooms { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 8px; padding: 10px; }
+.floor-empty { padding: 14px 12px; color: var(--muted); font-size: .9rem; align-self: center; }
+.tile {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 2px;
+  text-align: left; padding: 8px 10px; min-height: 64px; border-radius: 10px;
+  border: 2px solid currentColor; transition: transform .1s;
+}
+.tile:active { transform: scale(.96); }
+.tile.free { background: var(--free-soft); color: var(--free); }
+.tile.busy { background: var(--accent-soft); color: var(--accent); }
+.tile-name { font-weight: 700; color: var(--ink); overflow-wrap: anywhere; line-height: 1.2; }
+.tile-subject { font-size: .85rem; font-weight: 600; overflow-wrap: anywhere; line-height: 1.2; }
+.hint { color: var(--muted); font-size: .85rem; margin: 0 0 20px; }
+.floor-field { margin: 12px 0 0; }
+
 /* Kartičky učeben */
 .cards { list-style: none; padding: 0; margin: 0 0 20px; display: grid; gap: 10px; }
 @media (min-width: 560px) { .cards { grid-template-columns: 1fr 1fr; } }

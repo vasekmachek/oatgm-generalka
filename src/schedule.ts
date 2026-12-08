@@ -11,6 +11,7 @@ export interface Classroom {
   id: string;
   name: string;
   lessons: Lesson[];
+  floor?: number; // 0 = přízemí, 1–3 = patra
 }
 
 export const FREE = "volno";

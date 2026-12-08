@@ -1,6 +1,7 @@
 import "./style.css";
 import { APP } from "./app";
 import { BELLS, DAY_SHORT, dayName, formatTime, nowStatus } from "./bells";
+import { FLOORS, buildMap, floorLabel, setFloor } from "./map";
 import { FREE, sortLessons, subjectNow, type Classroom } from "./schedule";
 import {
   addClassroom,
@@ -18,6 +19,7 @@ document.querySelector("#tagline")!.textContent = APP.tagline;
 
 let rooms: Classroom[] = loadClassrooms(localStorage);
 let openId: string | null = null;
+let view: "list" | "map" = "list";
 let refreshLive: () => void = () => {};
 
 function update(next: Classroom[]): void {
@@ -77,10 +79,71 @@ function renderCards(list: HTMLElement): void {
   if (focused >= 0) list.querySelectorAll<HTMLElement>(".card")[focused]?.focus();
 }
 
+function renderMap(box: HTMLElement): void {
+  const now = new Date();
+  const focusedId = (document.activeElement as HTMLElement | null)?.dataset.room;
+  box.replaceChildren(
+    ...buildMap(rooms, now).map((f) =>
+      h(
+        "div",
+        { class: "floor", role: "group", "aria-label": f.label },
+        h("span", { class: "floor-label" }, f.label),
+        f.rooms.length
+          ? h(
+              "div",
+              { class: "floor-rooms" },
+              ...f.rooms.map((r) =>
+                h(
+                  "button",
+                  {
+                    class: r.free ? "tile free" : "tile busy",
+                    type: "button",
+                    "data-room": r.id,
+                    "aria-label": `${r.name}: ${r.free ? "volno" : r.subject}`,
+                    click: () => openRoom(r.id),
+                  },
+                  h("span", { class: "tile-name" }, r.name),
+                  h("span", { class: "tile-subject" }, r.free ? "volno" : r.subject),
+                ),
+              ),
+            )
+          : h("span", { class: "floor-empty" }, "Žádná učebna"),
+      ),
+    ),
+  );
+  if (focusedId) box.querySelector<HTMLElement>(`[data-room="${CSS.escape(focusedId)}"]`)?.focus();
+}
+
+function viewToggle(): HTMLElement {
+  const btn = (value: typeof view, text: string) =>
+    h(
+      "button",
+      {
+        type: "button",
+        class: view === value ? "seg active" : "seg",
+        "aria-pressed": String(view === value),
+        click: () => {
+          if (view === value) return;
+          view = value;
+          renderHome();
+          document.querySelector<HTMLElement>(".seg.active")?.focus();
+        },
+      },
+      text,
+    );
+  return h("div", { class: "toggle", role: "group", "aria-label": "Zobrazení" }, btn("list", "Seznam"), btn("map", "Plánek"));
+}
+
 function renderHome(): void {
   const list = h("ul", { class: "cards" });
-  renderCards(list);
-  refreshLive = () => renderCards(list);
+  const building = h("div", { class: "building" });
+  if (view === "map") {
+    renderMap(building);
+    refreshLive = () => renderMap(building);
+  } else {
+    renderCards(list);
+    refreshLive = () => renderCards(list);
+  }
 
   const input = h("input", {
     id: "new-room",
@@ -114,8 +177,11 @@ function renderHome(): void {
   );
 
   app.replaceChildren(
-    h("h2", { class: "section-title" }, "Učebny"),
-    rooms.length ? list : empty,
+    h("div", { class: "home-head" }, h("h2", { class: "section-title" }, "Učebny"), rooms.length ? viewToggle() : ""),
+    !rooms.length ? empty : view === "map" ? building : list,
+    rooms.length && view === "map"
+      ? h("p", { class: "hint" }, "Patro učebny nastavíš v jejím detailu.")
+      : "",
     form,
   );
 }
@@ -218,6 +284,20 @@ function renderDetail(room: Classroom): void {
     value: room.name,
   }) as HTMLInputElement;
 
+  const floorSelect = h(
+    "select",
+    {
+      id: "room-floor",
+      change: () => {
+        const v = floorSelect.value;
+        update(setFloor(rooms, room.id, v === "" ? null : Number(v)));
+      },
+    },
+    h("option", { value: "" }, "Nevybráno"),
+    ...FLOORS.map((f) => h("option", { value: String(f) }, floorLabel(f))),
+  ) as HTMLSelectElement;
+  floorSelect.value = room.floor === undefined ? "" : String(room.floor);
+
   const settings = h(
     "form",
     {
@@ -231,6 +311,7 @@ function renderDetail(room: Classroom): void {
     h("h3", {}, "Upravit učebnu"),
     h("label", { for: "rename" }, "Název"),
     h("div", { class: "row" }, renameInput, h("button", { class: "secondary", type: "submit" }, "Přejmenovat")),
+    h("div", { class: "field floor-field" }, h("label", { for: "room-floor" }, "Patro na plánku"), floorSelect),
     h(
       "button",
       {
@@ -276,6 +357,7 @@ function goHome(): void {
   const idx = rooms.findIndex((r) => r.id === wasOpen);
   const cards = app.querySelectorAll<HTMLButtonElement>(".card");
   if (idx >= 0) cards[idx]?.focus();
+  if (wasOpen) app.querySelector<HTMLElement>(`.tile[data-room="${CSS.escape(wasOpen)}"]`)?.focus();
 }
 
 renderHeader();

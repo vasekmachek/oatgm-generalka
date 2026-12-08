@@ -14,6 +14,7 @@ Pro studenty obchodní akademie, kteří o přestávce hledají učitele nebo sp
 2. **Přidání a úprava učebny:** Napíšeš název učebny (např. „U12 – IT“), můžeš ho později přejmenovat a učebnu i smazat.
 3. **Rozvrh učebny:** Po kliknutí na učebnu do ní zadáš hodiny ve tvaru den, číslo hodiny a předmět (třeba „Út, 3. hodina, Účetnictví“) a můžeš je i mazat.
 4. **Pevné časy zvonění:** V aplikaci je natvrdo zapsaná tabulka, kdy začíná a končí každá hodina (1.–8.), a podle ní se pozná, která hodina právě probíhá.
+5. **Plánek školy:** Na hlavní obrazovce přepneš ze Seznamu na Plánek a uvidíš budovu po patrech (přízemí až 3. patro). Učebny jsou barevné dlaždice: zelená je volná, fialová znamená, že se tam učí. Kliknutím otevřeš detail učebny, kde jí nastavíš patro.
 
 ## Obrazovky
 
@@ -28,7 +29,7 @@ V localStorage se pod jedním klíčem ukládá seznam učeben. Každá učebna 
 ## Co v první verzi nebude
 
 - Automatické načtení skutečného školního rozvrhu (např. z Bakalářů)
-- Interaktivní mapa nebo plánek budovy
+- Přesný nákres budovy s chodbami (plánek ukazuje jen patra)
 - Sdílení rozvrhu mezi telefony, protože každý má svá data jen u sebe
 - Úprava časů zvonění v aplikaci
 - Učitelé, třídy a suplování
