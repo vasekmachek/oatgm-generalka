@@ -1,5 +1,5 @@
-// Základní údaje o aplikaci.
+// Základní údaje o aplikaci. Claude je přepíše podle schválené analýzy.
 export const APP = {
-  name: "Kde se učí?",
-  tagline: "Na mobilu hned vidíš, jaká hodina právě běží v které učebně.",
+  name: "Zatím bez názvu",
+  tagline: "Tuhle aplikaci za chvíli vymyslí a postaví třída.",
 };
