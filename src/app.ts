@@ -1,5 +1,5 @@
-// Základní údaje o aplikaci.
+// Základní údaje o aplikaci. Claude je přepíše podle schválené analýzy.
 export const APP = {
-  name: "Svačinometr",
-  tagline: "Zadej, kolik dáváš za svačinu a kolikrát týdně. Hned uvidíš, kolik to dělá za měsíc a za celý školní rok.",
+  name: "Zatím bez názvu",
+  tagline: "Tuhle aplikaci za chvíli vymyslí a postaví třída.",
 };
