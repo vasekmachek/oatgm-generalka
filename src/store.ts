@@ -1,5 +1,6 @@
 // Úpravy seznamu učeben a ukládání do localStorage.
 import type { Classroom, Lesson } from "./schedule";
+import { isFloor } from "./map";
 
 export const STORAGE_KEY = "kde-se-uci:ucebny";
 
@@ -25,7 +26,11 @@ export function loadClassrooms(storage: StorageLike): Classroom[] {
   try {
     const data: unknown = JSON.parse(storage.getItem(STORAGE_KEY) ?? "[]");
     if (!Array.isArray(data)) return [];
-    return data.filter(isClassroom).map((r) => ({ ...r, lessons: r.lessons.filter(isLesson) }));
+    return data.filter(isClassroom).map(({ floor, ...r }) => ({
+      ...r,
+      lessons: r.lessons.filter(isLesson),
+      ...(isFloor(floor) ? { floor } : {}),
+    }));
   } catch {
     return [];
   }
