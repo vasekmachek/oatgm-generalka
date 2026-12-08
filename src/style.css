@@ -26,26 +26,30 @@
   color: var(--text);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #0d1020;
-    --surface: #171b2f;
-    --surface-2: #20253d;
-    --text: #eef0fa;
-    --muted: #a3a8c3;
-    --border: #2f3554;
-    --primary: #818cf8;
-    --primary-hover: #a5b4fc;
-    --on-primary: #0d1020;
-    --primary-soft: #262c56;
-    --ok: #34d399;
-    --ok-soft: #0f3a2e;
-    --warn: #fbbf24;
-    --warn-soft: #3d2e0b;
-    --danger: #f87171;
-    --danger-soft: #3f1518;
-    --shadow: 0 1px 2px rgb(0 0 0 / 40%);
-  }
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+/* Tmavý režim. Atribut nastaví main.ts podle volby nebo podle nastavení telefonu. */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0d1020;
+  --surface: #171b2f;
+  --surface-2: #20253d;
+  --text: #eef0fa;
+  --muted: #a3a8c3;
+  --border: #2f3554;
+  --primary: #818cf8;
+  --primary-hover: #a5b4fc;
+  --on-primary: #0d1020;
+  --primary-soft: #262c56;
+  --ok: #34d399;
+  --ok-soft: #0f3a2e;
+  --warn: #fbbf24;
+  --warn-soft: #3d2e0b;
+  --danger: #f87171;
+  --danger-soft: #3f1518;
+  --shadow: 0 1px 2px rgb(0 0 0 / 40%);
 }
 
 * {
@@ -103,6 +107,28 @@ textarea {
   gap: 12px;
   max-width: 640px;
   margin: 0 auto 12px;
+}
+
+.brand > div {
+  flex: 1;
+  min-width: 0;
+}
+
+.theme-toggle {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface-2);
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+
+.theme-toggle:hover {
+  background: var(--primary-soft);
 }
 
 .logo {

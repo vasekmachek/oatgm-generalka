@@ -15,6 +15,7 @@ Pro začínajícího živnostníka (třeba studenta s brigádou na IČO), který
 3. **Položky a automatické součty:** K faktuře přidáš položky (název, počet, cena za kus) a aplikace sama spočítá základ, DPH 21 % a celkovou částku.
 4. **Úprava a mazání faktur:** Každou fakturu v seznamu otevřeš, změníš nebo smažeš (smazání se nejdřív potvrdí).
 5. **Stav zaplaceno:** Fakturu jedním klepnutím označíš jako zaplacenou a v seznamu hned uvidíš, kdo ti ještě dluží.
+6. **Světlý a tmavý režim:** Tlačítkem v horní liště přepneš vzhled. Volba se uloží v telefonu, bez ní se aplikace řídí nastavením systému.
 
 ## Obrazovky
 

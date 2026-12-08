@@ -17,6 +17,7 @@ import {
 } from "./invoices";
 import { computeTotals, formatCzk, itemTotal, numberToInput, parseAmount, VAT_RATE } from "./money";
 import { loadClients, loadInvoices, saveClients, saveInvoices } from "./storage";
+import { loadTheme, saveTheme, type Theme, themeButtonIcon, themeButtonLabel, toggleTheme } from "./theme";
 import type { Client, Invoice } from "./types";
 
 type View =
@@ -36,6 +37,24 @@ const tabClients = document.querySelector<HTMLButtonElement>("#tab-clients")!;
 document.querySelector("#app-name")!.textContent = APP.name;
 document.querySelector("#app-tagline")!.textContent = APP.tagline;
 document.title = APP.name;
+
+const themeToggle = document.querySelector<HTMLButtonElement>("#theme-toggle")!;
+const themeIcon = document.querySelector<HTMLElement>("#theme-icon")!;
+let theme = loadTheme(store, window.matchMedia("(prefers-color-scheme: dark)").matches);
+
+function applyTheme(next: Theme): void {
+  theme = next;
+  document.documentElement.dataset.theme = next;
+  themeToggle.setAttribute("aria-label", themeButtonLabel(next));
+  themeToggle.title = themeButtonLabel(next);
+  themeIcon.textContent = themeButtonIcon(next);
+}
+
+applyTheme(theme);
+themeToggle.addEventListener("click", () => {
+  applyTheme(toggleTheme(theme));
+  saveTheme(store, theme);
+});
 
 tabInvoices.addEventListener("click", () => go({ kind: "invoices" }));
 tabClients.addEventListener("click", () => go(clientsView()));
