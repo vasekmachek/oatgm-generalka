@@ -2,31 +2,15 @@
 <html lang="cs">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="color-scheme" content="light dark" />
-    <meta name="theme-color" content="#4338ca" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#111827" media="(prefers-color-scheme: dark)" />
-    <meta name="description" content="Jednoduchá fakturace v telefonu: klienti, faktury s položkami a součty s DPH." />
-    <title>Fakturka</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Appka, kterou postavila třída</title>
   </head>
   <body>
-    <header class="topbar">
-      <div class="brand">
-        <span class="logo" aria-hidden="true">F</span>
-        <div>
-          <h1 id="app-name">Fakturka</h1>
-          <p id="app-tagline" class="tagline"></p>
-        </div>
-        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Přepnout režim">
-          <span id="theme-icon" aria-hidden="true">🌙</span>
-        </button>
-      </div>
-      <nav class="tabs" aria-label="Sekce aplikace">
-        <button type="button" class="tab" id="tab-invoices">Faktury</button>
-        <button type="button" class="tab" id="tab-clients">Klienti</button>
-      </nav>
-    </header>
-    <main id="app" tabindex="-1"></main>
+    <main>
+      <p class="eyebrow">Ekonomický den · OATGM</p>
+      <h1 id="name">Zatím bez názvu</h1>
+      <p id="tagline"></p>
+    </main>
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>
