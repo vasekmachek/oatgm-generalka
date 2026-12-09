@@ -2,38 +2,15 @@
 <html lang="cs">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="theme-color" content="#6d28d9" />
-    <title>Úkolníček</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Appka, kterou postavila třída</title>
   </head>
   <body>
-    <header class="top">
-      <div class="top-inner">
-        <p class="eyebrow">Ekonomický den · OATGM</p>
-        <h1 id="name">Úkolníček</h1>
-        <p id="tagline" class="tagline"></p>
-        <form id="add-task" class="add-task" autocomplete="off">
-          <label for="new-task" class="sr-only">Název nového úkolu</label>
-          <input
-            id="new-task"
-            type="text"
-            maxlength="120"
-            placeholder="Např. Seminárka z ekonomie"
-            enterkeyhint="done"
-          />
-          <button type="submit" class="btn-primary">Přidat</button>
-        </form>
-      </div>
-    </header>
-
-    <main class="list-wrap">
-      <ul id="tasks" class="tasks" aria-label="Seznam úkolů"></ul>
-      <div id="empty" class="empty" hidden>
-        <div class="empty-icon" aria-hidden="true">📝</div>
-        <p>Zatím žádné úkoly – přidej první!</p>
-      </div>
+    <main>
+      <p class="eyebrow">Ekonomický den · OATGM</p>
+      <h1 id="name">Zatím bez názvu</h1>
+      <p id="tagline"></p>
     </main>
-
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>
