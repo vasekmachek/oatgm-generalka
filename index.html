@@ -3,14 +3,45 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Appka, kterou postavila třída</title>
+    <meta name="color-scheme" content="light dark" />
+    <title>Losovací úkolníček</title>
   </head>
   <body>
-    <main>
-      <p class="eyebrow">Ekonomický den · OATGM</p>
-      <h1 id="name">Zatím bez názvu</h1>
-      <p id="tagline"></p>
+    <main class="app">
+      <header class="header">
+        <p class="eyebrow">Ekonomický den · OATGM</p>
+        <h1 id="name">Losovací úkolníček</h1>
+        <p id="tagline" class="tagline"></p>
+        <p id="progress" class="progress" aria-live="polite">Hotovo 0 z 0</p>
+        <div class="bar" aria-hidden="true"><div id="bar-fill" class="bar-fill"></div></div>
+      </header>
+
+      <form id="add-form" class="add-form" autocomplete="off">
+        <label for="task-input" class="visually-hidden">Nový úkol</label>
+        <input
+          id="task-input"
+          type="text"
+          maxlength="120"
+          placeholder="Např. zaplatit obědy"
+          enterkeyhint="done"
+        />
+        <button type="submit" class="btn btn-secondary">Přidat</button>
+      </form>
+
+      <section class="draw">
+        <button id="draw-btn" type="button" class="btn btn-primary btn-big">🎲 Vylosuj mi úkol</button>
+        <div id="draw-card" class="draw-card" aria-live="polite" hidden></div>
+      </section>
+
+      <section aria-labelledby="list-title">
+        <h2 id="list-title" class="list-title">Moje úkoly</h2>
+        <ul id="task-list" class="task-list"></ul>
+        <p id="empty" class="empty">Zatím tu nic není. Přidej první úkol nahoře.</p>
+      </section>
     </main>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>
